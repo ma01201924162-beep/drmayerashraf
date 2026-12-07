@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DR Mayer Ashraf — حجز جلسات العلاج الطبيعي</title>
+<style>
+  :root{--bg:#f2f7f7;--card:#fff;--ink:#17323a;--muted:#6b7f86;--brand:#0f8b8d;--brand-d:#0b6b6d;--danger:#c0392b;--line:#e1eaec;--wa:#25d366;--call:#2f80ed;--insta:#7b3fe4}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  main{max-width:640px;margin:0 auto;padding:14px 14px 40px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+  h2{margin:0 0 10px;font-size:1.05rem}
+  label{display:block;font-size:.85rem;color:var(--muted);margin:10px 0 4px}
+  input{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 16px;background:var(--brand);color:#fff}
+  button:hover{background:var(--brand-d)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  button.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+  button.danger{background:var(--danger)}
+  button.small{padding:6px 12px;font-size:.85rem}
+  .hide{display:none!important}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
+  .row>*{flex:1;min-width:130px}
+  .meta{color:var(--muted);font-size:.85rem}
+  .empty{color:var(--muted);padding:6px 0}
+
+  /* دخول */
+  .login{text-align:center;margin-top:24px}
+  .login .avatar{width:120px;height:120px;border-radius:50%;object-fit:cover;object-position:50% 12%;border:4px solid #fff;box-shadow:0 4px 14px #0002}
+  .login h1{margin:10px 0 2px;font-size:1.3rem}
+  .login input{text-align:center;font-size:1.3rem;letter-spacing:4px;margin:14px 0 10px}
+
+  /* بطاقة الدكتور */
+  .doc{display:flex;gap:14px;align-items:center}
+  .doc img{width:104px;height:140px;border-radius:12px;object-fit:cover;object-position:50% 15%;flex:none}
+  .doc h1{margin:0;font-size:1.2rem}
+  .doc a{color:var(--brand-d);font-weight:600;text-decoration:none;direction:ltr;unicode-bidi:embed}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+
+  /* الميعاد الحالي */
+  .current{background:#e8f6f6;border-color:#bfe3e3}
+  .current b{color:var(--brand-d)}
+  .actions{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+
+  /* التقويم */
+  .calhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+  .calhead button{padding:6px 14px}
+  .grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .grid .dow{text-align:center;font-size:.75rem;color:var(--muted)}
+  .grid .d{aspect-ratio:1;border-radius:10px;background:#f3f8f8;color:var(--ink);padding:0;display:flex;align-items:center;justify-content:center}
+  .grid .d:hover:not(:disabled){background:#d9eeee}
+  .grid .d:disabled{background:transparent;color:#b6c4c8}
+  .grid .d.today{outline:2px solid var(--brand)}
+  .grid .d.sel{background:var(--brand);color:#fff}
+  .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(105px,1fr));gap:8px;margin-top:8px}
+  .slots button{background:#f3f8f8;color:var(--ink);border:1px solid var(--line)}
+  .slots button:hover:not(:disabled){background:#d9eeee}
+  .slots button.sel{background:var(--brand);color:#fff;border-color:var(--brand)}
+  .slots button.mine{border-color:var(--brand);border-style:dashed}
+  .slots button:disabled{background:#f1f1f1;color:#b0b0b0;text-decoration:line-through}
+  .submit{width:100%;margin-top:14px;padding:13px;font-size:1.05rem}
+
+  /* أزرار التواصل */
+  .contact{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .contact a,.contact button{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:#fff;border-radius:12px;padding:12px 6px;font-size:.9rem;text-align:center}
+  .contact .ic{font-size:1.4rem}
+  .b-insta{background:var(--insta)}.b-wa{background:var(--wa)}.b-call{background:var(--call)}
+  .b-insta:hover,.b-wa:hover,.b-call:hover{filter:brightness(.92)}
+
+  /* الدكتور */
+  .tabs{display:flex;gap:8px;margin-bottom:12px}
+  .tabs button{flex:1;background:#e4eeee;color:var(--ink)}
+  .tabs button.on{background:var(--brand);color:#fff}
+  .item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .item:last-child{border-bottom:0}
+  .day{font-weight:700;margin:14px 0 2px;color:var(--brand-d)}
+  .code{font-family:monospace;font-size:1.05rem;background:#eef4f5;padding:2px 8px;border-radius:6px;direction:ltr;display:inline-block}
+  .badge{display:inline-block;background:var(--brand);color:#fff;border-radius:99px;padding:0 9px;font-size:.8rem}
+  .toggle{display:flex;align-items:center;gap:6px;font-size:.9rem;margin:0 0 6px;color:var(--muted)}
+  .toggle input{width:auto}
+
+  /* نافذة الدفع */
+  .modal{position:fixed;inset:0;background:#0007;display:flex;align-items:center;justify-content:center;padding:16px;z-index:20}
+  .modal .box{background:#fff;border-radius:16px;padding:20px;max-width:420px;width:100%;text-align:center}
+  .modal .num{font-size:1.4rem;font-weight:700;direction:ltr;margin:8px 0}
+  #msg{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#17323a;color:#fff;padding:10px 18px;border-radius:10px;display:none;max-width:90%;z-index:30;text-align:center}
+  #msg.err{background:var(--danger)}
+</style>
+</head>
+<body>
+<main>
+
+  <!-- ============ شاشة الكود ============ -->
+  <section id="loginView" class="login hide">
+    <img class="avatar" src="photo.jpg" alt="DR Mayer Ashraf">
+    <h1>DR : Mayer Ashraf</h1>
+    <div class="meta">أخصائي العلاج الطبيعي</div>
+    <form id="loginForm" class="card" style="margin-top:18px">
+      <div>اكتب الكود الخاص بيك</div>
+      <input id="codeInput" inputmode="numeric" autocomplete="off" placeholder="••••" required>
+      <button id="loginBtn" type="submit" style="width:100%">دخول</button>
+    </form>
+  </section>
+
+  <!-- ============ واجهة المريض ============ -->
+  <section id="patientView" class="hide">
+    <div class="topbar"><span id="hello" style="font-weight:700"></span><button class="ghost small" data-logout>خروج</button></div>
+
+    <div class="card doc">
+      <img src="photo.jpg" alt="DR Mayer Ashraf">
+      <div>
+        <h1>DR : Mayer Ashraf</h1>
+        <div class="meta">أخصائي العلاج الطبيعي</div>
+        <div style="margin-top:6px">رقم الموبايل: <a id="docPhone" href="#"></a></div>
+      </div>
+    </div>
+
+    <div id="currentBox" class="card"></div>
+
+    <div id="bookCard" class="card">
+      <h2 id="bookTitle">احجز جلستك الجاية</h2>
+      <div class="calhead">
+        <button class="ghost small" id="nextM">›</button>
+        <b id="calTitle"></b>
+        <button class="ghost small" id="prevM">‹</button>
+      </div>
+      <div class="grid" id="cal"></div>
+      <div id="slotsBox" class="hide">
+        <div class="day" id="slotsTitle"></div>
+        <div class="slots" id="slots"></div>
+      </div>
+      <button id="submitBtn" class="submit" disabled>Submit — تأكيد الحجز</button>
+    </div>
+
+    <div class="card">
+      <h2>الدفع والتواصل</h2>
+      <div class="contact">
+        <button class="b-insta" id="instaBtn"><span class="ic">💳</span>ادفع InstaPay</button>
+        <a class="b-wa" id="waBtn" target="_blank" rel="noopener"><span class="ic">💬</span>واتساب</a>
+        <a class="b-call" id="callBtn"><span class="ic">📞</span>اتصل بالدكتور</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ واجهة الدكتور ============ -->
+  <section id="doctorView" class="hide">
+    <div class="topbar"><b>لوحة الدكتور — Mayer Ashraf</b><button class="ghost small" data-logout>خروج</button></div>
+    <div class="tabs">
+      <button id="tabAppts" class="on">المواعيد</button>
+      <button id="tabPats">المرضى</button>
+    </div>
+
+    <div id="apptsPane" class="card">
+      <h2>المواعيد المسجلة <span class="badge" id="apptCount">0</span></h2>
+      <label class="toggle"><input type="checkbox" id="showPast"> إظهار المواعيد اللي عدّت</label>
+      <div id="apptList"></div>
+    </div>
+
+    <div id="patsPane" class="hide">
+      <div class="card">
+        <h2>تسجيل مريض جديد</h2>
+        <form id="patForm">
+          <div class="row">
+            <div><label>الاسم</label><input id="pName" required></div>
+            <div><label>رقم الموبايل</label><input id="pPhone" type="tel" dir="ltr"></div>
+          </div>
+          <label>كود المريض (سيبه فاضي وهيتعمل تلقائي)</label>
+          <input id="pCode" inputmode="numeric" dir="ltr" placeholder="مثال: 123456">
+          <p><button type="submit" id="patBtn">تسجيل المريض</button></p>
+        </form>
+      </div>
+      <div class="card"><h2>المرضى <span class="badge" id="patCount">0</span></h2><div id="patList"></div></div>
+    </div>
+  </section>
+
+</main>
+
+<div id="payModal" class="modal hide">
+  <div class="box">
+    <h2>الدفع عن طريق InstaPay</h2>
+    <div class="meta">حوّل على العنوان / الرقم ده:</div>
+    <div class="num" id="payNum"></div>
+    <button class="small" id="copyPay">نسخ الرقم</button>
+    <p class="meta">بعد التحويل ابعت صورة التحويل على الواتساب علشان نأكد الجلسة.</p>
+    <div class="actions" style="justify-content:center">
+      <a id="payLink" class="hide" target="_blank" rel="noopener"><button class="b-insta">افتح InstaPay</button></a>
+      <button class="ghost" id="closePay">إغلاق</button>
+    </div>
+  </div>
+</div>
+<div id="msg"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
